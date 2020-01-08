@@ -1,0 +1,74 @@
+# Domain
+A camada de domínio inclui todas as regras de negócio da aplicação e deve ser independente, não contendo nenhuma dependênia de componentes externos. Ela realiza a integração entre a camada de dados e apresentação através de interfaces.
+## Caso de uso
+Antes de iniciar a construção de um novo caso de uso, alguns conceitos precisam ser apresentados.
+### Conceitos chave
+#### BaseErrorData
+Classe base que representa um erro. Todo erro ocorrido que deva ser transportado pela camada de domínio deve ser um BaseErrorData
+#### BaseErrorStatus
+Classe genérica para mapear status de erro comuns.    
+Antes de criar um novo status, se questionar:
+ 1) Há necessidade de um tratamento específico para o erro?
+ 2) Há outro status que passa a mesma 'mensagem' de erro?   
+ Se as respostas forem (1) Sim e (2) Não, então sinta-se livre para criar um novo status.
+#### BaseUseCase
+Classe base para a criação de casos de uso que necessitam de algum parâmetro para rodar
+#### NoParamsBaseUseCase
+Classe base para a criação de casos de uso que não necessitam de algum parâmetro para rodar
+#### ResultWrapper
+ResultWrapper é uma classe que encapsula objetos de erro e sucesso para que a comunicação entre camadas ocorra de forma mais padronizada
+#### CompleteResultWrapper
+CompleteResultWrapper é uma classe filha de ResultWrapper que adiciona propriedades de uma requisição
+#### StatusType
+Representa os estados de requisição. Utilizado como statusCode no CompleteResultWrapper
+#### iMapper
+Interface genérica para mapear um objeto para outro
+### Repository
+São interfaces que estabelecem um contrato de comunicação entre a camada de domain e camada de dados
+- Sufixo: todas as classes presentes aqui devem ser o sufixo "Repository"
+### Entity
+São classes de modelagem para as regras de negócio. 
+- Sufixo: todas as classes presentes aqui devem ser o sufixo "Model"
+### Construção de um caso de uso
+Cada caso de uso deve conter apenas uma função pública que, por convenção, se chama *run()*. Para facilitar e padronizar a implementação, pode-se herdar da classe BaseUseCase ou NoParamsBaseUseCase para casos de uso que necessitem executar o método *run()* de maneira assíncrona. Herdando ou não dessas classes, todos os casos de uso devem retornar um ResultWrapper.    
+Se for necessário, pode-se criar métodos privados para melhor leitura e entendimento do código. Todo caso de uso deve ter o sufixo "UseCase".   
+Para realizar a comunicação com a camada de dados, o caso de uso receberá via injeção de dependência todos os repositórios necessário para que o mesmo seja executado. Não há problemas se for necessário chamar dois métodos do mesmo repositório.   
+O caso de uso não tem conhecimendo de modelos externos à camada de domínio. Desta forma, apenas os modelos de entidade podem trafegar nessa camada.    
+Um caso de uso **NUNCA** deve conhecer outro caso de uso. Caso sinta necessidade de algum resultado de outro caso de uso, essa informação deverá ser passada via parâmetro.
+
+Exemplo do que **pode** ser feito:
+```kotlin
+package com.example.domain.usecase
+
+class ExampleUseCase(
+  val exampleRepository: ExampleRepository,
+  val otherExampleRepository: ExampleRepository
+): BaseUseCase<ResultWrapper<ExampleResultModel, BaseErrorData<BaseErrorStatus>>, ExampleParam> {
+
+    override suspend fun run(params: ExampleParam): ResultWrapper<ExampleResultModel, BaseErrorData<BaseErrorStatus>> {
+        exampleRepository.doStuff(params)
+        doSomething()
+        ...
+    }
+
+    private supend fun doSomething() {
+        otherExampleRepository.doStuff(params)
+        otherExampleRepository.doThings()
+    }
+
+}
+```
+
+Exemplo do que **não pode** ser feito:
+```kotlin
+package com.example.domain.usecase
+
+class ExampleUseCase(
+  val exampleRepository: ExampleRepository,
+  val otherExampleUseCase: OtherExampleUseCase //Dependência de outro caso de uso
+): BaseUseCase<ExampleResultResponseModel, ExampleParam> {
+    override suspend fun run(params: ExampleParam): ExampleResultResponseModel { //Não retorna um ResultWrapper e trafega modelo que não pertence à camada de domínio
+        exampleRepository.doStuff(params)
+    }
+}
+```
