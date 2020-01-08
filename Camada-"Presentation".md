@@ -1,4 +1,6 @@
 ## Presentation
+
+![](https://github.com/PEBMED/android-base-architecture/blob/master/images/presentation_layer.png)
 ​
 Onde os dados são apresentados para o usuário. Nessa camada é utilizado o padrão **MVVM**.
 ​
