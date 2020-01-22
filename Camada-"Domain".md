@@ -1,5 +1,13 @@
 # Domain
-A camada de domínio inclui todas as regras de negócio da aplicação e deve ser independente, não contendo nenhuma dependênia de componentes externos. Ela realiza a integração entre a camada de dados e apresentação através de interfaces.
+A camada de domínio inclui todas as regras de negócio da aplicação e deve ser independente, não contendo nenhuma dependência de componentes externos. Ela realiza a integração entre a camada de dados e apresentação através de interfaces.
+#### Pacotes
+- **Base**: Pacote onde ficam as classes base que podem ser herdadas por outras classes
+- **DI**: Pacote centralizador das dependências dessa camada.
+- **Entity**: Pacote onde ficam as classes de modelagem para as regras de negócio
+- **Extensions**: Pacote onde ficam as [extensões](https://kotlinlang.org/docs/reference/extensions.html) para facilitar a manipulação das *Views*.
+- **Repository**: Pacote onde ficam as interfaces que estabelecem um contrato de comunicação entre a camada de domain e camada de dados
+- **UseCase**: Pacote onde ficam os casos de uso
+
 ## Caso de uso
 Antes de iniciar a construção de um novo caso de uso, alguns conceitos precisam ser apresentados.
 ### Conceitos chave
@@ -20,7 +28,7 @@ ResultWrapper é uma classe que encapsula objetos de erro e sucesso para que a c
 #### CompleteResultWrapper
 CompleteResultWrapper é uma classe filha de ResultWrapper que adiciona propriedades de uma requisição
 #### StatusType
-Representa os estados de requisição. Utilizado como statusCode no CompleteResultWrapper
+Representa os estados de requisição. Utilizado como statusCode no `CompleteResultWrapper`
 #### iMapper
 Interface genérica para mapear um objeto para outro
 ### Repository
@@ -30,10 +38,10 @@ São interfaces que estabelecem um contrato de comunicação entre a camada de d
 São classes de modelagem para as regras de negócio. 
 - Sufixo: todas as classes presentes aqui devem ser o sufixo "Model"
 ### Construção de um caso de uso
-Cada caso de uso deve conter apenas uma função pública que, por convenção, se chama *run()*. Para facilitar e padronizar a implementação, pode-se herdar da classe BaseUseCase ou NoParamsBaseUseCase para casos de uso que necessitem executar o método *run()* de maneira assíncrona. Herdando ou não dessas classes, todos os casos de uso devem retornar um ResultWrapper.    
+Cada caso de uso deve conter apenas uma função pública que, por convenção, se chama *run()*. Para facilitar e padronizar a implementação, pode-se herdar da classe `BaseUseCase` ou `NoParamsBaseUseCase` para casos de uso que necessitem executar o método *run()* de maneira assíncrona. Herdando ou não dessas classes, todos os casos de uso devem retornar um `ResultWrapper`.    
 Se for necessário, pode-se criar métodos privados para melhor leitura e entendimento do código. Todo caso de uso deve ter o sufixo "UseCase".   
 Para realizar a comunicação com a camada de dados, o caso de uso receberá via injeção de dependência todos os repositórios necessário para que o mesmo seja executado. Não há problemas se for necessário chamar dois métodos do mesmo repositório.   
-O caso de uso não tem conhecimendo de modelos externos à camada de domínio. Desta forma, apenas os modelos de entidade podem trafegar nessa camada.    
+O caso de uso não tem conhecimento de modelos externos à camada de domínio. Desta forma, apenas os modelos de entidade podem trafegar nessa camada.    
 Um caso de uso **NUNCA** deve conhecer outro caso de uso. Caso sinta necessidade de algum resultado de outro caso de uso, essa informação deverá ser passada via parâmetro.
 
 Exemplo do que **pode** ser feito:
