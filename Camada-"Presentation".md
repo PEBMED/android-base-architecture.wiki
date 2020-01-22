@@ -126,30 +126,30 @@ A navegação entre telas deve ser feita utilizando o objeto `Navigator`, locali
 ​As classes modelos (POJOs) devem respeitar uma regra para os sufixos, visando manter um padrão de código. As classes que representam qualquer modelo de UI devem ter o sufixo `UIModel`, como por exemplo `FreeTastingItemUIModel`. Quando possível, o *mapeamento* da classe de *dominio* para *apresentação*, deve ser feito a partir de uma função `fromDomain(domainModel: DomainModel)` dentro de um *companion object*, como por exemplo:
 
 ```kotlin
-data class XPTOUIModel(
+data class ExampleUIModel(
     val name: String,
     val number: Int
 ) {
     companion object {
-        fun fromDomain(xptoModel: XPTOModel) = XPTOUIModel(
-            name = "${xptoModel.firstName} - ${xptoModel.lastname}",
-            number = xptoModel.number
+        fun fromDomain(exampleModel: ExampleModel) = ExampleUIModel(
+            name = "${exampleModel.firstName} - ${exampleModel.lastname}",
+            number = exampleModel.number
         )
     }
 }
 ```
 
-Podendo ser testada unitáriamente da seguinte forma:
+Podendo ser testada unitariamente da seguinte forma:
 ```kotlin
-class XPTOUIModelTest {
+class ExampleUIModelTest {
     @Test
-    fun `SHOULD map from XPTOModel`() {
-        val xptoUIModel = DataUsefulObjects.loadXPTOUIModel()
+    fun `SHOULD map from ExampleModel`() {
+        val exampleUIModel = DataUsefulObjects.loadExampleUIModel()
 
-        val xptoModel = DataUsefulObjects.loadXPTOModel()
-        val xptoUIModelMapped = XPTOUIModel.fromDomain(xptoModel)
+        val exampleModel = DataUsefulObjects.loadExampleModel()
+        val exampleUIModelMapped = ExampleUIModel.fromDomain(exampleModel)
 
-        assertEquals(xptoUIModel, xptoUIModelMapped)
+        assertEquals(exampleUIModel, exampleUIModelMapped)
     }
 }
 ```
@@ -184,12 +184,12 @@ sealed class ViewState<SUCCESS, ERROR> {
 - O *ViewModel* possui uma referência privada e pública de um *ViewStateResource*, que será observado pela *View* [(Referência)](https://gist.github.com/humblehacker/0eb6458b1df6cf3049e031f36f0615f5):
 ```kotlin
     //ViewModel
-    private val _xptoState = MutableLiveData<ViewState<List<XPTOModel>>>()
-    val xptoState: LiveData<ViewState<List<XPTOModel>>>
-        get() = _xptoState
+    private val _exampleState = MutableLiveData<ViewState<List<ExampleModel>>>()
+    val exampleState: LiveData<ViewState<List<ExampleModel>>>
+        get() = _exampleState
 ​
     //View
-    viewModel.xptoState.observe(this, Observer {
+    viewModel.exampleState.observe(this, Observer {
         when (it) {
             is ViewState.Loading -> {
                 //Loading...
@@ -219,7 +219,7 @@ Um cenário bastante comum, é a **conversão** de um ResultWrapper para um View
 //ViewModel
 val resultWrapper = useCase.run()
 
-_xptoState.postValue(loadViewState(resultWrapper))
+_exampleState.postValue(loadViewState(resultWrapper))
 ```
 
 ### Tratando Eventos de uma tela
