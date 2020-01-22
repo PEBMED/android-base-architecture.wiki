@@ -3,9 +3,9 @@ A camada de domínio inclui todas as regras de negócio da aplicação e deve se
 #### Pacotes
 - **Base**: Pacote onde ficam as classes base que podem ser herdadas por outras classes
 - **DI**: Pacote centralizador das dependências dessa camada.
-- **Entity**: Pacote onde ficam as classes de modelagem para as regras de negócio
+- **[Entity](#Entity)**: Pacote onde ficam as classes de modelagem para as regras de negócio
 - **Extensions**: Pacote onde ficam as [extensões](https://kotlinlang.org/docs/reference/extensions.html) para facilitar a manipulação das *Views*.
-- **Repository**: Pacote onde ficam as interfaces que estabelecem um contrato de comunicação entre a camada de domain e camada de dados
+- **[Repository](#Repository)**: Pacote onde ficam as interfaces que estabelecem um contrato de comunicação entre a camada de domain e camada de dados
 - **UseCase**: Pacote onde ficam os casos de uso
 
 ## Caso de uso
