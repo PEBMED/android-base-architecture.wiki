@@ -1,7 +1,7 @@
 # Domain
 A camada de domínio inclui todas as regras de negócio da aplicação e deve ser independente, não contendo nenhuma dependência de componentes externos. Ela realiza a integração entre a camada de dados e apresentação através de interfaces.
 #### Pacotes
-- **Base**: Pacote onde ficam as classes base que podem ser herdadas por outras classes
+- **[Base](#Classes-base)**: Pacote onde ficam as classes base que podem ser herdadas por outras classes
 - **DI**: Pacote centralizador das dependências dessa camada.
 - **[Entity](#Entity)**: Pacote onde ficam as classes de modelagem para as regras de negócio
 - **Extensions**: Pacote onde ficam as [extensões](https://kotlinlang.org/docs/reference/extensions.html) para facilitar a manipulação das *Views*.
@@ -10,7 +10,7 @@ A camada de domínio inclui todas as regras de negócio da aplicação e deve se
 
 ## Caso de uso
 Antes de iniciar a construção de um novo caso de uso, alguns conceitos precisam ser apresentados.
-### Conceitos chave
+### Classes base
 #### BaseErrorData
 Classe base que representa um erro. Todo erro ocorrido que deva ser transportado pela camada de domínio deve ser um BaseErrorData
 #### BaseErrorStatus
