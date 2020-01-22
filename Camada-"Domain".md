@@ -19,6 +19,16 @@ Antes de criar um novo status, se questionar:
  1) Há necessidade de um tratamento específico para o erro?
  2) Há outro status que passa a mesma 'mensagem' de erro?   
  Se as respostas forem (1) Sim e (2) Não, então sinta-se livre para criar um novo status.
+Status já mapeados:
+```kotlin
+DEFAULT_ERROR(1000)
+USER_NOT_LOGGED(1001)
+FEATURE_FLAG_ENABLED_WITHOUT_DATA(1002)
+NO_NETWORK_CONNECTION(1003)
+USER_IS_NOT_IN_FEATURE_SEGMENT(1004)
+DATA_NOT_FOUND(1005)
+FEATURE_FLAG_DISABLED(1006)
+```
 #### BaseUseCase
 Classe base para a criação de casos de uso que necessitam de algum parâmetro para rodar
 #### NoParamsBaseUseCase
@@ -34,6 +44,13 @@ Interface genérica para mapear um objeto para outro
 ### Repository
 São interfaces que estabelecem um contrato de comunicação entre a camada de domain e camada de dados
 - Sufixo: todas as classes presentes aqui devem ser o sufixo "Repository"
+```kotlin
+interface ExampleRepository {
+    fun doStuff(): FeatureFlagModel<ExampleModel>
+
+    fun doAnotherStuff(param: String): List<ExampleModel>
+}
+```
 ### Entity
 São classes de modelagem para as regras de negócio. 
 - Sufixo: todas as classes presentes aqui devem ser o sufixo "Model"
