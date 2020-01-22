@@ -3,7 +3,8 @@
 ![](https://github.com/PEBMED/android-base-architecture/blob/master/images/presentation_layer.png)
 ​
 Onde os dados são apresentados para o usuário. Nessa camada é utilizado o padrão **MVVM**.
-​#### Pacotes
+
+#### Pacotes
 - **DI**: Pacote centralizador das dependências dessa camada.
 - **Extensions**: Pacote onde ficam as [extensões](https://kotlinlang.org/docs/reference/extensions.html) para facilitar a manipulação das *Views*.
 - **Common**: Pacote onde ficam as classes comuns que serão utilizadas por toda a camada de apresentação.
