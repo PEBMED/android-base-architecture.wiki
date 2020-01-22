@@ -4,6 +4,7 @@
 
 A camada *domain* solicita dados para um ou mais *repositórios*, que estão implementados no *...RepositoryImpl*, que então decide de onde vai buscar os dados solicitados. Esses dados podem ser buscados de maneira *local* ou *remota* e as respectivas respostas serão _mapeadas_ para objetos de dominio, quando necessário.
 
+#### Pacotes
 - **DI**: Pacote centralizador das dependências dessa camada.
 - **Base**: Pacote onde ficam as classes base que podem ser herdadas por outras classes
 - **Feature**:
@@ -13,7 +14,8 @@ A camada *domain* solicita dados para um ou mais *repositórios*, que estão imp
   - **RemoteDataSource**: Executa operações com dados remotos, como por exemplo: Consumo de APIs
 
 ### DI
-- **DataModule**: Variável que representa a lista de modulos da camada _data_.
+#### DataModule
+Variável que representa a lista de modulos da camada _data_.
 ```kotlin
 val dataModule = listOf(
         repositoryModule,
@@ -22,20 +24,23 @@ val dataModule = listOf(
         networkModule
 )
 ```
-- **RepositoryModule**: _Factories_ das implementações das interfaces de repositórios da camada _domain_.
+#### RepositoryModule
+_Factories_ das implementações das interfaces de repositórios da camada _domain_.
 ```kotlin
 val repositoryModule = module {
     ...
-    factory<XPTORepository> {
-        XPTORepositoryImpl(
-                remoteDataSource = get() as XPTORemoteDataSource,
-                localDataSource = get() as XPTOLocalDataSource
+    factory<ExampleRepository> {
+        ExampleRepositoryImpl(
+                remoteDataSource = get() as ExampleRemoteDataSource,
+                localDataSource = get() as ExampleLocalDataSource
         )
     }
     ...
 }
 ```
-- **LocalDataSourceModule**: _Factories_ das classes que realizam operações com dados locais e _singles_ das que possibilitam essas operações, como por exemplo _SharedPreferences_ e _banco de dados_.
+
+#### LocalDataSourceModule
+_Factories_ das classes que realizam operações com dados locais e _singles_ das que possibilitam essas operações, como por exemplo _SharedPreferences_ e _banco de dados_.
 ```kotlin
 val localDataSourceModule = module {
     ...
@@ -44,28 +49,28 @@ val localDataSourceModule = module {
     }
 
     factory {
-        XPTOLocalDataSource(
+        ExampleLocalDataSource(
                 sharedPrefs = get() as SharedPreferences
         )
     }
     ...
-
-    //TODO Room?
 }
 ```
-- **RemoteDataSourceModule**: _Factories_ das classes que realizam operações com dados remotos.
+#### RemoteDataSourceModule
+_Factories_ das classes que realizam operações com dados remotos.
 ```kotlin
 val remoteDataSourceModule = module {
     ...
     factory {
-        XPTORemoteDataSource(
-                api = get() as XPTOApi
+        ExampleRemoteDataSource(
+                api = get() as ExampleApi
         )
     }
     ...
 }
 ```
-- **NetworkModule**: _Factories_ das classes que representam os endpoints das *APIs*, além dos respectivos *singletons* da instância do *retrofit* que representa cada *API* e suas devidas configurações.
+#### NetworkModule
+_Factories_ das classes que representam os endpoints das *APIs*, além dos respectivos *singletons* da instância do *retrofit* que representa cada *API* e suas devidas configurações.
 ```kotlin
 //TODO Single vs Factory
 //https://medium.com/@harmittaa/retrofit-2-6-0-with-koin-and-coroutines-4ff45a4792fc
@@ -103,7 +108,7 @@ val networkModule = module {
         )
     }
 
-    factory<XPTOApi> {
+    factory<ExampleApi> {
         provideApi(retrofit = get(named(nodeApiScopeName)))
     }
 }
@@ -144,54 +149,54 @@ As classes modelos devem respeitar regras para os sufixos, visando manter um pad
 - RemoteConfig: //TODO
 
 ### Mapeamento
-O mapeamento para o modelo de domínio é feito na _classe de implementação do repositório (XXXRepositoryImpl)_. A criação da função responsável pelo mapeamento deve ficar dentro do próprio modelo, como por exemplo:
+O mapeamento para o modelo de domínio é feito na _classe de implementação do repositório (ExampleRepositoryImpl)_. A criação da função responsável pelo mapeamento deve ficar dentro do próprio modelo, como por exemplo:
 ```kotlin
-data class XPTOResponseModel(
+data class ExampleResponseModel(
     val firstName: String,
     val lastName: String
 ) {
-    fun toDomain() = XPTOModel(
+    fun toDomain() = ExampleModel(
         name = "${this.firstName} - ${this.lastName}"
     )
 }
 ```
 
-Podendo ser testada unitáriamente da seguinte forma:
+Podendo ser testada unitariamente da seguinte forma:
 ```kotlin
-class XPTOResponseModelTest {
+class ExampleResponseModelTest {
     @Test
-    fun `SHOULD map to XPTOModel`() {
-        val xptoModel = DataUsefulObjects.loadXPTOModel()
+    fun `SHOULD map to ExampleModel`() {
+        val exampleModel = DataUsefulObjects.loadExampleModel()
 
-        val xptoResponseModel = DataUsefulObjects.loadXPTOResponseModel()
-        val xptoModelMapped = xptoResponseModel.toDomain()
+        val exampleResponseModel = DataUsefulObjects.loadExampleResponseModel()
+        val exampleModelMapped = exampleResponseModel.toDomain()
 
-        assertEquals(xptoModel, xptoModelMapped)
+        assertEquals(exampleModel, exampleModelMapped)
     }
 }
 ```
 
 Existem casos em que _testar_ essa função **não vai ser possível** por limitações da classe modelo, como por exemplo em modelos do **ORM Active Android**. Sendo assim, é necessário criar um objeto **Mapper** que extenda de `IMapper<FROM, TO>`, como por exemplo:
 ```kotlin
-object XPTOResponseModelToDomainMapper : IMapper<XPTOResponseModel, XPTOModel> {
-    override fun map(from: XPTOResponseModel): XPTOModel {
-        return XPTOModel(name = "${from.firstName} - ${from.lastName}")
+object ExampleResponseModelToDomainMapper : IMapper<ExampleResponseModel, ExampleModel> {
+    override fun map(from: ExampleResponseModel): ExampleModel {
+        return ExampleModel(name = "${from.firstName} - ${from.lastName}")
     }
 }
 ```
-Podendo ser testada unitáriamente da seguinte forma:
+Podendo ser testada unitariamente da seguinte forma:
 ```kotlin
-class XPTOResponseModelToDomainMapperTest {
+class ExampleResponseModelToDomainMapperTest {
     @Test
-    fun `SHOULD map XPTOResponseModel to XPTOModel`() {
-        val xptoModel = DataUsefulObjects.loadXPTOModel()
+    fun `SHOULD map ExampleResponseModel to ExampleModel`() {
+        val exampleModel = DataUsefulObjects.loadExampleModel()
 
-        mockkObject(XPTOResponseModelToDomainMapper)
+        mockkObject(ExampleResponseModelToDomainMapper)
 
-        val xptoResponseModel = DataUsefulObjects.loadXPTOResponseModel()
-        val xptoModelMapped = XPTOResponseModelToDomainMapper.map(xptoResponseModel)
+        val exampleResponseModel = DataUsefulObjects.loadExampleResponseModel()
+        val exampleModelMapped = ExampleResponseModelToDomainMapper.map(exampleResponseModel)
 
-        assertEquals(xptoModel, xptoModelMapped)
+        assertEquals(exampleModel, exampleModelMapped)
     }
 }
 ```
