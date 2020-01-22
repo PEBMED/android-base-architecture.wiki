@@ -34,7 +34,19 @@ Classe base para a criação de casos de uso que necessitam de algum parâmetro 
 #### NoParamsBaseUseCase
 Classe base para a criação de casos de uso que não necessitam de algum parâmetro para rodar
 #### ResultWrapper
-ResultWrapper é uma classe que encapsula objetos de erro e sucesso para que a comunicação entre camadas ocorra de forma mais padronizada
+ResultWrapper é uma classe que encapsula objetos de erro e sucesso para que a comunicação entre camadas ocorra de forma mais padronizada.   
+Exemplo de uso:
+```kotlin
+if (networkStatusManager.hasConnection()) {
+    if (params.isValid) {
+        exampleRepository.doAnotherStuff(params.name)
+    } else {
+        ResultWrapper(error = BaseErrorStatus.USER_IS_NOT_IN_FEATURE_SEGMENT)
+    }
+} else {
+    ResultWrapper(error = BaseErrorStatus.NO_NETWORK_CONNECTION)
+}
+```
 #### CompleteResultWrapper
 CompleteResultWrapper é uma classe filha de ResultWrapper que adiciona propriedades de uma requisição
 #### StatusType
@@ -48,7 +60,7 @@ São interfaces que estabelecem um contrato de comunicação entre a camada de d
 interface ExampleRepository {
     fun doStuff(): FeatureFlagModel<ExampleModel>
 
-    fun doAnotherStuff(param: String): List<ExampleModel>
+    fun doAnotherStuff(param: String): ResultWrapper<List<ExampleModel>>
 }
 ```
 ### Entity
