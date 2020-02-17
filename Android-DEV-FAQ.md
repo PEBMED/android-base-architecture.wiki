@@ -55,32 +55,46 @@ Usar "get() as XXX" ao invés de "named_param = get()" devido a erro de compila�
 
 ### Como vamos tratar casos de status HTTP específicos na mesma _feature_?
 CompleteResultWrapper vai se tornar HTTPResultWrapper e vai sair da camada de dominio para a camada de dados
-Como vai ficar a questão de uso dos Experimentos.
+
+### Como vai ficar a questão de uso dos Experimentos?
 TODO - pendente de reuniao com produto
-Como funciona a passagem de parâmetros para os casos de uso?
-Se for apenas *um* parâmetro, deve ser passado direto no construtor e na função "run"
-Se for *2 ou mais* parâmetros, deve ser criada uma classe "Params" para representar o modelo de parametros que será passada no construtor e na função "run"
-Em testes de UI, como tratar casos de validação de Intent() que mudou? Pois nesses casos o teste não está quebrando, mas sim a aplicação quando o teste roda, dificultando a rastreabilidade do erro.
-Check de Conectividade no ViewModel? Não, é feita através do UseCase. O módulo "platform" se comunica com os UseCases a partir de interfaces (igual os respositórios da camada de dados)
-Regions padrão de nome? 
-Letras maiusculas separadas por "espaço"
-Deve agrupar duas ou mais funções relacionadas ao mesmo escopo
+
+### Como funciona a passagem de parâmetros para os casos de uso?
+- Se for apenas *um* parâmetro, deve ser passado direto no construtor e na função "run"
+- Se for *2 ou mais* parâmetros, deve ser criada uma classe "Params" para representar o modelo de parametros que será passada no construtor e na função "run"
+
+### Em testes de UI, como tratar casos de validação de Intent() que mudou? Pois nesses casos o teste não está quebrando, mas sim a aplicação quando o teste roda, dificultando a rastreabilidade do erro.
+
+### Check de Conectividade no ViewModel? 
+Não, é feita através do UseCase. O módulo "platform" se comunica com os UseCases a partir de interfaces (igual aos repositórios da camada de dados)
+
+### Qual será o padrão de nomenclatura para as CODE REGIONS?
+- Letras maiúsculas separadas por "espaço"
+- Deve agrupar duas ou mais funções relacionadas ao mesmo escopo
 	Ex.: //region PERSONALIZED CATEGORIES
-Regions no topo da Fragment ou Activity?
+
+### Regions no topo da Fragment ou Activity?
 Seguir padrão do Kotlin: https://kotlinlang.org/docs/reference/coding-conventions.html#class-layout
-Vamos usar a coding conventions do Koltin? Sim
-Como nomear e onde armazenar as constantes de extras?
-Como vai ficar o mapeamento dos enums do Snowplow como o buttom_click_name?
-Quais são as regras para adicionarmos log na aplicação?
-Qual será o code formatter que vamos utilizar?
-Temos um naming convention para nomes de resources?
-Sempre que tivermos warnings numa classe alterada, precisamos remover todos
-Como devem ser os modelos do remote config (firebase)?
+
+### Vamos usar a coding conventions do Kotlin? 
+Sim
+
+### Como nomear e onde armazenar as constantes de extras?
+### Como vai ficar o mapeamento dos enums do Snowplow como o buttom_click_name?
+### Quais são as regras para adicionarmos log na aplicação?
+### Qual será o code formatter que vamos utilizar?
+### Temos um naming convention para nomes de resources?
+### Sempre que tivermos warnings numa classe alterada, precisamos remover todos
+### Como devem ser os modelos do remote config (firebase)?
 Se houver possibilidade de desabilitar a funcionalidade remotamente, o modelo deve possuir o seguinte padrão:
+```
 { 
-	"enabled":  true,
-	"data": { //caso haja algum outro conteúdo. Pode ser um objeto }
+    "enabled":  true,
+    "data": { 
+        //caso haja algum outro conteúdo. Pode ser um objeto 
+    }
 }
+```
 Se a feature estiver desabilitada, o modelo deve seguir o mesmo, com o valor "data" vazio
 
 
