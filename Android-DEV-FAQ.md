@@ -8,15 +8,18 @@ O objetivo do DEV FAQ é facilitar o acesso ao histórico de decisões que foram
   - O ResultWrapper da camada de domínio só pode trafegar modelos de domínio)
   - O ResultWrapper da camada de dados pode trafegar modelos de domínio
 
+
 ### Onde será feito o Mapper de cada camada?
 - A camada de domínio não possui mapper.
   - Modelo de dados -> Modelo de dominio é feito na classe de implementação do repositório (XXXRepositoryImpl)
   - Modelo de dominio -> Modelo de UI é feito no viewModel
   - Obs.: O método responsável pelo mapper fica na classe de modelo de UI ou de dados, mas em casos que não é possivel executar testes (como por exemplo em modelos do ActiveAndroid), é necessário criar uma classe XXXToDomainMapper que poderá extender de Mapper.
 
+
 ### Vamos trafegar FeatureFlag até onde nos casos de _features_ com isso?
 Até o ViewModel, quando necessário. 
 Por exemplo, para enviar para analytics.
+
 
 ### Um UseCase pode conhecer outro UseCase?
 Não. Cada UseCase possui sua própria regra de negócio e recebe por parâmetro ou via repositório os dados que precisa.
