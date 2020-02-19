@@ -14,7 +14,7 @@ Já a camada **Platform** é composta por implementações diretamente ligadas a
 
 ![](https://github.com/PEBMED/android-base-architecture/blob/master/images/android-base-clean-arch.png)
 
-Para cada camada, utilizamos algumas "convenções" que podem ser vistas a seguir:
+Para cada camada, utilizamos algumas convenções que podem ser vistas a seguir:
 
 - [Presentation](https://github.com/PEBMED/android-base-architecture/wiki/Camada-%22Presentation%22)
 - [Domain](https://github.com/PEBMED/android-base-architecture/wiki/Camada-%22Domain%22)
