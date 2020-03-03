@@ -142,3 +142,9 @@ Se a feature estiver desabilitada, o modelo deve seguir o mesmo, com o valor "da
 ***
 
 #### Qual será o padrão de nomenclatura dos models de todas as camadas/data sources?
+
+***
+
+#### Como será a passagem de parâmetros entre Activities?
+Se a activity tiver necessidade de receber parâmetros, será necessário criar um `companion object` com um método `openActivity(<params>)` para a passagem de parâmetros.   
+A troca de activity (a Intent em si) é encapsulada na classe `Navigator`. Caso a activity não precise de parâmetros, o `Navigator` deverá ser usado
