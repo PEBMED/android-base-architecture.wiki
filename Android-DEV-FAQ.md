@@ -148,3 +148,10 @@ Se a feature estiver desabilitada, o modelo deve seguir o mesmo, com o valor "da
 #### Como será a passagem de parâmetros entre Activities?
 Se a activity tiver necessidade de receber parâmetros, será necessário criar um `companion object` com um método `openActivity(<params>)` para a passagem de parâmetros.   
 A troca de activity (a Intent em si) é encapsulada na classe `Navigator`. Caso a activity não precise de parâmetros, o `Navigator` deverá ser usado
+
+***
+
+#### PENDENTE Adicionar item que justifica usar somente um POJO na classe de DOMAIN, sem replicar nas outras?
+Até para reaproveitar os fake objects dos testes fica muito mais simples.
+
+***
