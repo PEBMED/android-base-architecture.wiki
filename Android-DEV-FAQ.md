@@ -12,9 +12,9 @@ O objetivo do DEV FAQ é facilitar o acesso ao histórico de decisões que foram
 
 #### Onde será feito o Mapper de cada camada?
 - A camada de domínio não possui mapper.
-  - Modelo de dados -> Modelo de dominio é feito na classe de implementação do repositório (XXXRepositoryImpl)
+  - Modelo de dados -> Modelo de dominio é feito na classe de implementação do repositório (ExampleRepositoryImpl)
   - Modelo de dominio -> Modelo de UI é feito no viewModel
-  - Obs.: O método responsável pelo mapper fica na classe de modelo de UI ou de dados, mas em casos que não é possivel executar testes (como por exemplo em modelos do ActiveAndroid), é necessário criar uma classe XXXToDomainMapper que poderá extender de Mapper.
+  - Obs.: O método responsável pelo mapper fica na classe de modelo de UI ou de dados, mas em casos que não é possivel executar testes (como por exemplo em modelos do ActiveAndroid), é necessário criar uma classe ExampleToDomainMapper que poderá extender de Mapper.
 
 ***
 
@@ -59,17 +59,17 @@ Não. Pois enums acabam sendo utilizados em todas as camadas, sem nenhum impacto
 #### Como será o padrão de organização dos módulos do Koin?
 Quando o objeto que vai ser fornecido for diferente do que for instanciado, será utilizado o <>. Ex.: 
 ```
-factory<XXXRepository> {
-	XXXRepositoryImpl(...)
+factory<ExampleRepository> {
+	ExampleRepositoryImpl(...)
 }
 ```
 VS
 ```
 factory {
-	XXXLocalDataSource(...)
+	ExampleLocalDataSource(...)
 }
 ```
-Usar "get() as XXX" ao invés de "named_param = get()" devido a erro de compilação vs erro de execução
+Usar "get() as Example" ao invés de "named_param = get()" devido a erro de compilação vs erro de execução
 
 ***
 
