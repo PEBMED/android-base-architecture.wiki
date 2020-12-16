@@ -10,7 +10,7 @@ A implementação desse repository, *RepositoryImpl*, decide de onde vai buscar 
 
 Quando o dado volta para o *UseCase*, é onde as regras de negócio são aplicada antes de devolver o dado para o *ViewModel*. 
 
-Já a camada **Platform** é composta por implementações diretamente ligadas ao *Android*, como por exemplo Localização, Notificações, Sensores, Alarmes, etc...
+Já a camada **Platform** é composta por implementações diretamente ligadas ao *Android*, como por exemplo Localização, Notificações, Sensores, Alarmes, Billing, etc...
 
 ![](https://github.com/PEBMED/android-base-architecture/blob/master/images/android-base-clean-arch.png)
 
@@ -20,6 +20,9 @@ Para cada camada, utilizamos algumas convenções que podem ser vistas a seguir:
 - [Domain](https://github.com/PEBMED/android-base-architecture/wiki/Camada-%22Domain%22)
 - [Data](https://github.com/PEBMED/android-base-architecture/wiki/Camada-%22Data%22)
 - [Platform]() //TODO
+
+## FAQ
+Possui alguma dúvida? Visite nosso [FAQ](https://github.com/PEBMED/android-base-architecture/wiki/Android-DEV-FAQ)!
 
 ## Referências
 - [Modularização Android](https://medium.com/android-dev-br/modulariza%C3%A7%C3%A3o-android-parte-1-b69b509571c9)
