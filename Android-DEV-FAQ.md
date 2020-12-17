@@ -5,7 +5,7 @@ O objetivo do DEV FAQ é facilitar o acesso ao histórico de decisões que foram
 - Todo erro trafegado do domínio (`UseCase`) para a apresentação (`ViewModel`) deve ser `BaseErrorData` ou `BaseErrorStatus`
 - Exemplos: 
   - `ViewState` pode trafegar modelos de domínio e de UI. 
-  - O `ResultWrapper` da camada de domínio **só pode** trafegar modelos de domínio)
+  - O `ResultWrapper` da camada de domínio **só pode** trafegar modelos de domínio
   - O `ResultWrapper` da camada de dados pode trafegar modelos de domínio e de dados
 
 ***
@@ -49,7 +49,7 @@ Não. Apenas quando necessário.
 ***
 
 #### Como será o padrão de casos em que na View, após o click, podemos seguir dois caminhos em função de um _state_ do ViewModel (Ex.: UserIsFree?)
-- Utilizar `SingleLiveEvent`:
+- Utilizar `SingleLiveEvent`, que é um `MutableLiveData` que responde ao observador apenas uma vez:
   ```kotlin
   //val declaration at ViewModel
   val goToSubscriptionEvent = SingleLiveEvent<String>()
@@ -155,7 +155,7 @@ Sim
 //Exemplo com parâmetro
 class CurrentActivity1 : AppCompatActivity() {
   companion object {
-      const val ACTIVITY_PARAM_KEY = "activity_param_key"
+      const val ACTIVITY_PARAM_KEY = "package.to.activity.param_key"
 
       fun openActivity(fromActivity: Activity, activityParam: Any) {
           val params = Bundle()
@@ -178,40 +178,37 @@ class CurrentActivity2 : AppCompatActivity() {
 
 ***
 
-### FAQ Não respondido
-#### Como vamos tratar casos de status HTTP específicos na mesma _feature_?
-CompleteResultWrapper vai se tornar HTTPResultWrapper e vai sair da camada de dominio para a camada de dados
-***
-
-#### Como vai ficar a questão de uso dos Experimentos?
-TODO - pendente de reuniao com produto
-***
-
-#### Em testes de UI, como tratar casos de validação de Intent() que mudou? Pois nesses casos o teste não está quebrando, mas sim a aplicação quando o teste roda, dificultando a rastreabilidade do erro.
+#### Como vamos tratar casos de status HTTP específicos
+Já temos encapsulado no object `ApiResponseHandler` o tratamento para HTTP status que foram mapeados na `enum class StatusType`. A tradução de um `StatusType`para algum erro deverá ser feita na camada de repository
 ***
 
 #### Como nomear e onde armazenar as constantes de extras?
-***
-
-#### Como vai ficar o mapeamento dos enums do Snowplow como o buttom_click_name?
+As constantes de extras ficarão dentro do `companion object`, conforme a `CurrentActivity1` do tópico ["passagem de parâmetros entre activities"](https://github.com/PEBMED/android-base-architecture/wiki/Android-DEV-FAQ#como-ser%C3%A1-a-passagem-de-par%C3%A2metros-entre-activities).
 ***
 
 #### Quais são as regras para adicionarmos log na aplicação?
-***
+Os logs servem para contar a história do usuário dentro da aplicação. Podemos colocar logs em todas as camadas do projeto, só devemos tomar cuidado para não haver redundãncia desnecessária de informação.
+Em casos em que encontramos cenários inesperados e que tratamos de alguma forma que não está mapeada na funcionalidade, lançamos uma excessão não fatal para o Firebase através da biblioteca Timber.
 
-#### Qual será o code formatter que vamos utilizar?
 ***
 
 #### Temos um naming convention para nomes de resources?
+- Para cores:   
+  `<prefixo produto>_<hexadecimal da cor sem #>`
+- Para strings:   
+  `<onde>_<o que é>`
+- Para imagens:
+  - Se for uma imagem, ícone, vector ou shape específico de uma determindada tela, utilizar o padrão `<onde>_<o que é>`
+  - Se for uma imagem, ícone, vector ou shape genérico (utilizado em mais de uma tela), utilizar o padrão `<o que é>_<característica(s)>_<cor, opcional>`
 ***
 
-#### Sempre que tivermos warnings numa classe alterada, precisamos remover todos
+#### Sempre que tivermos warnings numa classe alterada, precisamos remover todos?
+Temos que realizar análise caso a caso, porém temos sempre como objetivo remover todos os warnings.
 ***
 
-#### Qual será o padrão de nomenclatura dos models de todas as camadas/data sources?
-***
-
-#### PENDENTE Adicionar item que justifica usar somente um POJO na classe de DOMAIN, sem replicar nas outras?
-Até para reaproveitar os fake objects dos testes fica muito mais simples.
-
+#### Qual será o padrão de nomenclatura dos models?
+- presentation: `ExampleUIModel`
+- domain: `ExampleModel`
+- data source: `ExamplePayloadModel` para modelos de envio de dados e `ExampleResponseModel`para modelos de resposta.
+- banco de dados: `ExampleEntity` (ainda será revisitado)
 ***
