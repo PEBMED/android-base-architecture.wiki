@@ -81,7 +81,17 @@ Não. Apenas quando necessário.
 #### Como funciona a passagem de parâmetros para os casos de uso?
 - Deve ser criada uma classe `Params` para representar o modelo de parametros que será passada no construtor e na função `run`
 - Esta `data class` deverá estar localizada dentro da classe do caso de uso
+  ``` kotlin
+    fun ExampleUseCase(exampleRepository: ExampleRepository): BaseUseCase<ResultWrapper<..>, ExampleUseCase.Params> { 
+      fun runSync(params: ExampleUseCase.Params): ResultWrapper<..> {
 
+      }
+
+      data class Params (
+        val exampleVariable: Int
+      )
+    }
+  ```
 ***
 
 #### Como será o padrão de organização dos módulos do Koin?
