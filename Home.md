@@ -19,7 +19,7 @@ Para cada camada, utilizamos algumas convenções que podem ser vistas a seguir:
 - [Presentation](https://github.com/PEBMED/android-base-architecture/wiki/Camada-%22Presentation%22)
 - [Domain](https://github.com/PEBMED/android-base-architecture/wiki/Camada-%22Domain%22)
 - [Data](https://github.com/PEBMED/android-base-architecture/wiki/Camada-%22Data%22)
-- [Platform]() //TODO
+- [Platform](https://github.com/PEBMED/android-base-architecture/wiki/Camada-%22Platform%22)
 
 ## FAQ
 Possui alguma dúvida? Visite nosso [FAQ](https://github.com/PEBMED/android-base-architecture/wiki/Android-DEV-FAQ)!
