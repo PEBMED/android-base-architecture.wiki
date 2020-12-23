@@ -222,3 +222,91 @@ Temos que realizar análise caso a caso, porém temos sempre como objetivo remov
 - data source: `ExamplePayloadModel` para modelos de envio de dados e `ExampleResponseModel`para modelos de resposta.
 - banco de dados: `ExampleEntity` (ainda será revisitado)
 ***
+
+#### Qual será o padrão para mocks
+Os objetos de mock deverão ser sempre um mockk() com os valores esperados simulados. Há duas formas de declarar um mock:   
+- Como uma classe que recebe em seu construtor um mock do objeto a ser simulado
+  - Cada funcão dessa classe deverá representar um estado do objeto
+  - Normalmente é utilizado para mocks de objetos que são passados em construtores via injeção de dependência
+  - Exemplo:
+  ``` kotlin
+  //Declaração
+  class MockExampleClass(val mock: ExampleClass) {
+
+    fun mockExampleState1() {
+        coEvery {
+            mock.classFunction()
+        } returns function.expectedObject1
+    }
+
+    fun mockExampleState2() {
+        coEvery {
+            mock.classFunction()
+        } returns function.expectedObject2
+    }
+  }
+
+  //Utilização
+  class ExampleTests {
+
+    private lateinit var mockExampleClass: MockExampleClass
+
+    (...)
+    @Before
+    fun setup() {
+      mockExampleClass = MockExampleClass(mocck())
+
+      viewModelExample = ExampleViewModel(
+        exampleClass = mockExampleClass.mock
+      )
+    }
+
+    @Test
+    fun doSomeTest() {
+      //Arrange
+      mockExampleClass.mockExampleState1()
+
+      //Act
+      val functionResult = viewModelExample.functionExampleState1()
+
+      //Assert
+      assert(...)
+    }
+  }
+  ```
+- Como um `object`que possui funções que retornam os mocks
+  - Cada função representa um estado do objeto
+  - Normalmente é utilizado para parâmetros de função e para mockar classes de modelo (`ExampleUIModel`, `ExampleModel`, `ExamplePayloadModel`, `ExampleResponseModel`, `ExampleEntity`)
+  - Exemplo:
+  ``` kotlin
+  //Declaração
+  object MockExampleModel {
+    fun mockState1(): ExampleModel {
+        val userMock: ExampleModel = mockk()
+
+        every {
+            userMock.login
+        } returns "user.example"
+        every {
+            userMock.avatarUrl
+        } returns "http://avatar.url"
+
+        return userMock
+    }
+  }
+
+  //Utilização
+  class ExampleTests {
+    @Test
+    fun doSomeTest() {
+      //Arrange
+      val exampleParam = MockExampleModel.mockState1()
+
+      //Act
+      val functionResult = viewModelExample.functionExampleState1(exampleParam)
+
+      //Assert
+      assert(...)
+    }
+  }
+  ```
