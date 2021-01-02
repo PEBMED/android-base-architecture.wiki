@@ -226,7 +226,7 @@ Temos que realizar análise caso a caso, porém temos sempre como objetivo remov
 #### Qual será o padrão para mocks
 Os objetos de mock deverão ser sempre um mockk() com os valores esperados simulados. Há duas formas de declarar um mock:   
 - Como uma classe que recebe em seu construtor um mock do objeto a ser simulado
-  - Cada funcão dessa classe deverá representar um estado do objeto
+  - Cada funcão dessa classe deverá representar um estado do objeto e deve ser auto-contida, ou seja, não deverá receber parâmetros para a construção do objeto
   - Normalmente é utilizado para mocks de objetos que são passados em construtores via injeção de dependência
   - Exemplo:
   ``` kotlin
@@ -275,7 +275,7 @@ Os objetos de mock deverão ser sempre um mockk() com os valores esperados simul
   }
   ```
 - Como um `object`que possui funções que retornam os mocks
-  - Cada função representa um estado do objeto
+  - Cada funcão dessa classe deverá representar um estado do objeto e deve ser auto-contida, ou seja, não deverá receber parâmetros para a construção do objeto
   - Normalmente é utilizado para parâmetros de função e para mockar classes de modelo (`ExampleUIModel`, `ExampleModel`, `ExamplePayloadModel`, `ExampleResponseModel`, `ExampleEntity`)
   - Exemplo:
   ``` kotlin
@@ -310,3 +310,44 @@ Os objetos de mock deverão ser sempre um mockk() com os valores esperados simul
     }
   }
   ```
+***
+
+
+#### Como vamos implementar bibliotecas?
+Com o objetivo de ter uma única versão por biblioteca, centralizamos as versões no arquivo `dependencies.gradle`. Lá definimos todas as versões utilizadas, como:
+- minSDK
+- targetSDK
+- compileSDK
+- buildTools
+- buildToolsVersion
+- versões de todas as bibliotecas utilizadas nos módulos
+
+Para não perdemos a facilidade de gerenciar as versões das bibliotecas e saber quando uma está desatualizada usando o warning do Android Studio, só unificamos a versão da biblioteca. O diretório dela, `com.example.lib:lib-core`, deverá ser escrito em cada módulo.
+
+Exemplo:
+``` gradle
+//dependencies.gradle
+ext {
+  //Android Config
+  minSDK = 21
+  targetSDK = 29
+  compileSDK = 29
+
+  buildTools = '4.1.1'
+  /* (...) */
+
+  //Gson
+  gsonVersion = '2.8.5'
+
+  //Billing
+  googlePlayBillingVersion = '2.1.0'
+}
+
+//build.gradle (app)
+dependencies {
+  implementation "com.android.billingclient:billing:$googlePlayBillingVersion"
+
+  implementation "com.google.code.gson:gson:$gsonVersion"
+}
+```
+***
