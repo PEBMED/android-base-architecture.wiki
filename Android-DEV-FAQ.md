@@ -210,6 +210,8 @@ Em casos em que encontramos cenários inesperados e que tratamos de alguma forma
 - Para imagens:
   - Se for uma imagem, ícone, vector ou shape específico de uma determindada tela, utilizar o padrão `<onde>_<o que é>`
   - Se for uma imagem, ícone, vector ou shape genérico (utilizado em mais de uma tela), utilizar o padrão `<o que é>_<característica(s)>_<cor, opcional>`
+- Para ids:
+  - `<onde é>_<tipo de view>_<o que é>` . Exemplo: `paywall_imageview_close`
 ***
 
 #### Sempre que tivermos warnings numa classe alterada, precisamos remover todos?
